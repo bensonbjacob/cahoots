@@ -1,0 +1,13 @@
+# Private terms: one per line, matched case-insensitively on word boundaries
+# and replaced with [REDACTED:private]. Copy to data/private-terms.txt (gitignored)
+# and fill in your own. Never commit the real file.
+#
+# Your name, nicknames and usernames
+Avery Quill
+aquill
+# Family and friends
+Bramblefold
+# Home town, street, employer
+Little Mossbury
+Fennimore Lane
+Quillcorp Holdings

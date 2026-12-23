@@ -1,0 +1,5 @@
+{"type": "ai-title", "aiTitle": "Fake security review", "sessionId": "bot1"}
+{"type": "attachment", "sessionId": "bot1", "timestamp": "2026-09-20T01:00:00.000Z", "attachment": {"type": "fake"}}
+{"type": "user", "sessionId": "bot1", "timestamp": "2026-09-20T01:00:01.000Z", "cwd": "/Users/test/Developer/Widget", "isSidechain": false, "entrypoint": "sdk-py", "promptSource": "sdk", "message": {"role": "user", "content": "Review this fake change"}}
+{"type": "assistant", "sessionId": "bot1", "timestamp": "2026-09-20T01:00:05.000Z", "cwd": "/Users/test/Developer/Widget", "isSidechain": false, "entrypoint": "sdk-py", "message": {"role": "assistant", "model": "claude-opus-5-5", "content": [{"type": "text", "text": "No fake findings."}]}}
+{"type": "assistant", "sessionId": "bot1", "timestamp": "2026-09-20T01:00:06.000Z", "cwd": "/Users/test/Developer/Widget", "isSidechain": false, "entrypoint": "sdk-py", "message": {"role": "assistant", "model": "claude-opus-5-5", "content": [{"type": "tool_use", "id": "toolu_bot", "name": "Read", "input": {"file_path": "/fake"}}]}}

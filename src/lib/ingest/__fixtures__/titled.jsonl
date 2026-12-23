@@ -1,0 +1,5 @@
+{"type": "ai-title", "aiTitle": "First fake title", "sessionId": "t1"}
+{"type": "user", "sessionId": "t1", "timestamp": "2026-09-02T10:00:00.000Z", "cwd": "/Users/test/Developer/Widget", "isSidechain": false, "entrypoint": "cli", "origin": {"kind": "human"}, "promptSource": "typed", "message": {"role": "user", "content": "Fake prompt"}}
+{"type": "custom-title", "customTitle": "My fake custom title", "sessionId": "t1"}
+{"type": "ai-title", "aiTitle": "Later fake title", "sessionId": "t1"}
+not json {

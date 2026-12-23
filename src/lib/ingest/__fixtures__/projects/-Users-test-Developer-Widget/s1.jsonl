@@ -1,0 +1,1 @@
+{"type": "user", "sessionId": "s1", "timestamp": "2026-09-01T10:00:00.000Z", "cwd": "/Users/test/Developer/Widget", "uuid": "u", "parentUuid": null, "isSidechain": false, "entrypoint": "cli", "version": "2.1.295", "origin": {"kind": "human"}, "message": {"role": "user", "content": "fake"}}

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --dock: #0c1a2b;
+  --dock-rib: #11233a;
+  --signal: #f4c430;
+  --container: #1d4fa8;
+  --oxide: #a3341f;
+  --sea: #0e6b5a;
+  --paper: #f2f4f5;
+  --ink: #12161f;
+}
+
+@theme inline {
+  --color-dock: var(--dock);
+  --color-signal: var(--signal);
+  --color-container: var(--container);
+  --color-oxide: var(--oxide);
+  --color-sea: var(--sea);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+}
+
+body {
+  background: var(--dock);
+  color: var(--paper);
+  font-family: var(--font-sans);
+}
+
+/* Corrugated steel: the ribs of a shipping container wall. */
+.ribs {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.035) 0 3px,
+    transparent 3px 22px,
+    rgb(0 0 0 / 0.18) 22px 25px,
+    transparent 25px 44px
+  );
+}
+
+/* In the base layer so a utility such as focus-visible:outline-signal can override the colour. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}

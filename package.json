@@ -1,0 +1,62 @@
+{
+  "name": "cahoots",
+  "version": "0.1.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bensonbjacob/cahoots.git"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "packageManager": "pnpm@11.29.0",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "stats": "tsx scripts/stats.ts --write",
+    "audit:cards": "tsx scripts/audit-cards.mts",
+    "check:export": "tsx scripts/export-check.mts",
+    "setup:env": "tsx scripts/setup-env.mts",
+    "cards": "tsx scripts/cards.mts",
+    "reindex": "tsx scripts/reindex.mts",
+    "pack:cli": "tsx scripts/pack-cli.mts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@huggingface/transformers": "^4.3.1",
+    "@supabase/supabase-js": "^2.117.3",
+    "gifenc": "^1.0.3",
+    "mediabunny": "^1.62.1",
+    "modern-screenshot": "^4.7.0",
+    "next": "^16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.9",
+    "@electric-sql/pglite-pgvector": "^0.0.10",
+    "@tailwindcss/turbopack": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "0.28.2",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.6",
+    "jsdom": "^27.4.0",
+    "playwright": "^1.64.1",
+    "supabase": "2.122.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^4.1.11"
+  }
+}

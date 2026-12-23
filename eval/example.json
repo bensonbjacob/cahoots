@@ -1,0 +1,10 @@
+{
+  "description": "Invented example set that shows the format. The projects, hashes and dates are made up and match nothing real. Write your own from your own history.",
+  "project": "Lanternfish",
+  "queries": [
+    { "query": "the app froze whenever the list had nothing in it", "commit": "3f9a1c2", "date": "2026-03-04" },
+    { "query": "uploads kept timing out until we split them into smaller pieces", "commit": "b7d40e8", "date": "2026-03-11" },
+    { "query": "switched the login screen to remember the last email used", "date": "2026-03-18" },
+    { "query": "the nightly export stopped duplicating rows", "project": "Quillwork", "commit": "9e2c5a1", "date": "2026-04-02" }
+  ]
+}

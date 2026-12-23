@@ -1,0 +1,244 @@
+/* The Projects screen: a full-screen sheet over the montage, like Share, in the same paper set. */
+.projects {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #e9e4da;
+  color: #1a1714;
+  font-family: var(--font-sans);
+}
+.projects:focus {
+  outline: none;
+}
+.projects-head,
+.projects-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px max(24px, calc((100vw - 1440px) / 2));
+}
+.projects-head {
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid rgb(26 23 20 / 0.15);
+}
+.projects-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.projects-intro {
+  max-width: 70ch;
+  margin: 4px 0 0;
+  color: #5b544c; /* 6.0:1 on #e9e4da */
+}
+.projects-body {
+  padding: 8px max(24px, calc((100vw - 1440px) / 2)) 16px;
+  overflow: auto;
+}
+.projects-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.projects-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.projects-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) minmax(0, 1.6fr) 340px;
+  gap: 8px 32px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgb(26 23 20 / 0.12);
+}
+/* Merged and hidden rows stay listed so they can be undone, but step back. */
+.projects-row[data-off] .projects-name,
+.projects-row[data-off] .projects-meta {
+  color: #5b544c; /* 5.9:1 on #e9e4da; a colour, not opacity, so it stays readable */
+}
+.projects-row[data-off] .projects-folder {
+  color: #6a6259; /* 4.7:1 on #e9e4da, lighter than the live rows */
+}
+.projects-name input,
+.projects-actions select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #1a1714;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1714;
+  font: inherit;
+}
+.projects-name input {
+  font-weight: 600;
+}
+.projects-name input::placeholder {
+  color: #6b645c; /* 5.6:1 on white */
+  font-weight: 600;
+}
+.projects-name input[aria-invalid] {
+  border-color: #a12a12;
+  box-shadow: 0 0 0 1px #a12a12;
+}
+.projects-merged {
+  margin: 0;
+  padding: 8px 0;
+}
+.projects-folder-name {
+  font-weight: 600;
+}
+.projects-problem {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  color: #a12a12; /* 6.0:1 on #e9e4da */
+}
+.projects-meta p {
+  margin: 0;
+}
+.projects-last {
+  color: #5b544c;
+}
+.projects-folder {
+  margin-top: 2px !important;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #5b544c;
+  overflow-wrap: anywhere;
+}
+.projects-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgb(181 56 28 / 0.12);
+  color: #8f2c15; /* 6.4:1 on its tint */
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* Fixed slots, so selects and switches line up down the list whatever each row shows. */
+.projects-actions {
+  display: grid;
+  grid-template-columns: 200px 120px;
+  gap: 16px;
+  align-items: center;
+  justify-items: start;
+}
+.projects-actions > :only-child {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+.projects-actions select {
+  font-size: 0.9375rem;
+}
+.projects-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b544c;
+}
+.projects-switch input {
+  appearance: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 999px;
+  background: #7a726a; /* 3.7:1 on #e9e4da (1.4.11) */
+  cursor: pointer;
+  transition: background-color 160ms;
+}
+.projects-switch input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 160ms;
+}
+.projects-switch input:checked {
+  background: #1a1714;
+}
+.projects-switch input:checked::after {
+  transform: translateX(16px);
+}
+.projects-undo {
+  padding: 6px 14px;
+  border: 1.5px solid #1a1714;
+  border-radius: 999px;
+  background: transparent;
+  color: #1a1714;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.projects-undo:hover {
+  background: rgb(26 23 20 / 0.06);
+}
+.projects-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+  color: #5b544c;
+}
+.projects-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #5b544c;
+}
+.projects-body > .projects-note {
+  padding: 32px 0;
+  font-size: 1.125rem;
+}
+.projects-error {
+  color: #a12a12;
+}
+.projects-foot {
+  flex-wrap: wrap;
+  border-top: 1px solid rgb(26 23 20 / 0.15);
+}
+.projects-status {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.projects-status:empty {
+  height: 0;
+  overflow: hidden;
+}
+.projects-fields:disabled .projects-switch,
+.projects-fields:disabled .projects-undo {
+  cursor: default;
+  opacity: 0.5;
+}
+@media (max-width: 760px) {
+  .projects-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .projects-actions {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .projects-actions > :only-child {
+    justify-self: start;
+  }
+}

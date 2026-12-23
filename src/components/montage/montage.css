@@ -1,0 +1,710 @@
+/* Story viewer and cards: the paper set. Every size on the card is in --u (1% of the card width),
+   computed in plain CSS from the same formula as the card's width. Never cqw: WebKit applies page
+   zoom twice to container-query units, which overflowed every card at 115% zoom in Safari. */
+
+.montage {
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --page: #e9e4da;
+  --ink: #1a1714;
+  --muted: #5b544c;
+  --pad: max(24px, calc((100vw - 1440px) / 2));
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 48px;
+  padding: 24px var(--pad);
+  align-items: center;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  /* The card-in animation starts 14% off to the side; on a phone that widened the page for good. */
+  overflow-x: clip;
+}
+
+/* Rails */
+.rail {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: 16px;
+}
+.stage {
+  grid-column: 2;
+  grid-row: 1;
+}
+.rail-left {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: center;
+  align-items: flex-start;
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 40, "opsz" 144;
+  font-weight: 800;
+  font-size: 3.25rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.rail-copy {
+  max-width: 30ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sample-flag {
+  max-width: 30ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border-left: 4px solid #b5381c;
+  background: rgb(181 56 28 / 0.08);
+}
+.keys {
+  display: grid;
+  gap: 10px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.keys > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: baseline;
+}
+.keys dt {
+  color: var(--ink);
+}
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  padding: 2px 7px;
+  border: 1px solid rgb(26 23 20 / 0.3);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+}
+.rail-link {
+  max-width: 30ch;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #b5381c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rail-right {
+  grid-column: 3;
+  grid-row: 1;
+  justify-content: center;
+}
+.index {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.index button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 7px 10px 7px 7px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 160ms, background-color 160ms;
+}
+.index button:hover,
+.index button[aria-current] {
+  color: var(--ink);
+}
+.index button[aria-current] {
+  background: rgb(255 255 255 / 0.55);
+}
+.index-n {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.875rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Stage */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.viewer {
+  --card-w: min(max(calc((100dvh - 162px) * 9 / 16), var(--card-min)), 500px);
+  /* Zoom shrinks the viewport, so a height-fitted card shrank with it and zooming made card text
+     smaller. Below this width the card stops shrinking and the page scrolls instead. */
+  --card-min: min(300px, calc(100vw - 16px));
+  --u: calc(var(--card-w) / 100);
+  width: var(--card-w);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
+}
+.progress {
+  display: flex;
+  gap: 5px;
+}
+.progress span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(26 23 20 / 0.14);
+}
+.progress span[data-state="done"] {
+  background: rgb(26 23 20 / 0.45);
+}
+.progress span[data-state="now"] {
+  background: var(--ink);
+}
+.controls {
+  display: flex;
+  gap: 10px;
+}
+.ctl {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 20px;
+  border: 1.5px solid rgb(26 23 20 / 0.3);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 160ms, background-color 160ms;
+}
+.ctl:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--ink);
+}
+.ctl:disabled,
+.ctl[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+.ctl-save {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--page);
+  padding-inline: 26px;
+}
+.ctl-save:hover:not(:disabled) {
+  background: #000;
+}
+/* Its text is the page color, so the global currentColor ring would vanish against the page. */
+.ctl-save:focus-visible {
+  outline-color: var(--ink);
+}
+.status {
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+/* Status and the "Read as text" toggle share one row, so the toggle moves nothing. Neither may widen
+   the stage past the card: inline-size containment drops their text from its width. */
+.below {
+  align-self: stretch;
+  contain: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+.below .status {
+  margin: 0;
+}
+.read-toggle {
+  flex: none;
+  min-height: 24px;
+  padding: 2px 4px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #b5381c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.card-text {
+  align-self: stretch;
+  contain: inline-size;
+  padding: 16px 18px;
+  border-left: 4px solid var(--ink);
+  background: rgb(255 255 255 / 0.55);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.card-text h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+.card-text p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.card-text .card-text-source {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Small card text never drops under 12px (it follows the reader's own text size, being rem) on the
+   montage itself. Share's preview and the export stage keep the card's exact proportions. */
+.montage {
+  --min-text: 0px;
+}
+.stage > .viewer {
+  --min-text: 0.75rem;
+}
+.card[data-exporting] {
+  --min-text: 0px;
+}
+
+/* Card */
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--u) * 9) calc(var(--u) * 8) calc(var(--u) * 7);
+  border-radius: calc(var(--u) * 4.4);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 24px 48px -20px rgb(0 0 0 / 0.4);
+  animation: card-in 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.card[data-dir="-1"] {
+  animation-name: card-in-back;
+}
+.card[data-exporting] {
+  border-radius: 0;
+  box-shadow: none;
+}
+.card[data-exporting],
+.card[data-exporting] * {
+  animation: none !important;
+}
+/* GIFs have 256 colors per frame; full-strength grain turns into speckle. */
+.export-stage[data-grain="low"] .card::after {
+  opacity: 0;
+}
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+.c {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.card-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding-top: calc(var(--u) * 5);
+  font-family: var(--font-mono);
+  font-size: max(var(--min-text, 0px), calc(var(--u) * 3.4));
+}
+/* Chromium's export clone under page zoom measured "Tap to start" a hair wider and wrapped it. */
+.card-foot span {
+  white-space: nowrap;
+}
+
+/* Shared type */
+.kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: max(var(--min-text, 0px), calc(var(--u) * 3.6));
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.big {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "SOFT" 40, "opsz" 144;
+  font-size: var(--size);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+.fit {
+  display: block;
+  white-space: nowrap;
+  font-size: calc(var(--size) * var(--fit, 1));
+}
+.fit[data-wrap] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.big-wrap {
+  text-wrap: balance;
+  /* Two-line titles: room for a "y" over an "l", and a visible gap between words. */
+  line-height: 0.98;
+  word-spacing: 0.06em;
+}
+.ital {
+  margin: calc(var(--u) * 2) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(var(--u) * 8);
+  line-height: 1.15;
+}
+.sub {
+  margin: calc(var(--u) * 4) 0 0;
+  font-size: calc(var(--u) * 4.8);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.accent {
+  color: var(--accent);
+}
+.art {
+  display: block;
+  overflow: visible;
+}
+/* Poster drawings: they fill whatever the text leaves and run off the card's right edge. */
+.c-hero .art,
+.c-intro .art,
+.c-outro .art {
+  flex: 1 1 0;
+  min-height: 0;
+  width: calc(100% + var(--u) * 20);
+  margin: calc(var(--u) * 4) calc(var(--u) * -20) calc(var(--u) * 7) 0;
+}
+.c-intro .art,
+.c-outro .art {
+  width: calc(100% + var(--u) * 16);
+  margin-inline: calc(var(--u) * -8);
+}
+
+/* Layouts: the headline sits low, the drawing high */
+.c-intro .big,
+.c-hero .big,
+.c-outro .big {
+  margin-top: auto;
+}
+.c-intro .sub,
+.c-outro .sub {
+  margin-bottom: calc(var(--u) * 4);
+}
+.c-projects .big {
+  margin-top: calc(var(--u) * 7);
+}
+/* The wrench sits top right; long tool names shrink in the space left of it, never under it. */
+.c-projects:has(.art) .big {
+  padding-right: calc(var(--u) * 26);
+}
+.c-projects .art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--u) * 24);
+  margin: 0;
+}
+.c-projects,
+.c-story {
+  position: relative;
+}
+
+/* Receipt (the tally) */
+.receipt {
+  margin: auto 0;
+  padding: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 7);
+  background: #fff6e8;
+  color: #2d2620;
+  font-family: var(--font-mono);
+  transform: rotate(-1.2deg);
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.45);
+  -webkit-mask: radial-gradient(circle calc(var(--u) * 1.4) at 50% 100%, transparent 98%, #000) 0 0 / calc(var(--u) * 4) 100% repeat-x;
+  mask: radial-gradient(circle calc(var(--u) * 1.4) at 50% 100%, transparent 98%, #000) 0 0 / calc(var(--u) * 4) 100% repeat-x;
+}
+.receipt dl {
+  margin: 0;
+}
+.receipt-hd,
+.receipt-ft {
+  margin: 0;
+  text-align: center;
+  font-size: max(var(--min-text, 0px), calc(var(--u) * 3.3));
+  letter-spacing: 0.1em;
+}
+.receipt-hd {
+  border-bottom: 1px dashed #2d2620;
+  padding-bottom: calc(var(--u) * 2.5);
+  margin-bottom: calc(var(--u) * 1.5);
+}
+.receipt-ft {
+  border-top: 1px dashed #2d2620;
+  padding-top: calc(var(--u) * 2.5);
+  margin-top: calc(var(--u) * 1.5);
+}
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: calc(var(--u) * 2.2) 0;
+  font-size: max(var(--min-text, 0px), calc(var(--u) * 3.8));
+  text-transform: uppercase;
+}
+.receipt-row dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--u) * 9.5);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* Bars (top projects, top tools) */
+.bars {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--u) * 7) 0 0;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, calc(var(--u) * 26));
+  gap: calc(var(--u) * 3.4);
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: calc(var(--u) * 3);
+  row-gap: calc(var(--u) * 1.2);
+  font-size: calc(var(--u) * 5.2);
+  font-weight: 700;
+}
+.bar span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar span:nth-child(2) {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: max(var(--min-text, 0px), calc(var(--u) * 4.6));
+}
+.bar i {
+  grid-column: 1 / -1;
+  display: block;
+  align-self: stretch;
+  border-radius: calc(var(--u) * 1.2);
+  background: var(--accent);
+}
+
+/* Room for a "p" or "y" hanging off the big line. */
+.c-hero .ital {
+  margin-top: calc(var(--u) * 5);
+}
+
+/* Streak dots */
+.dots {
+  display: grid;
+  gap: calc(var(--u) * 1.6);
+  margin-top: auto;
+}
+.dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fg);
+  opacity: 0.9;
+}
+
+/* Outro stamp */
+.stamp {
+  position: absolute;
+  right: 0;
+  top: calc(var(--u) * 9);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: max(var(--min-text, 0px), calc(var(--u) * 3.6));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4);
+  transform: rotate(-8deg);
+}
+.c-outro {
+  position: relative;
+}
+
+/* AI story cards */
+.c-story .art {
+  width: calc(100% + var(--u) * 14);
+  margin: calc(var(--u) * 4) calc(var(--u) * -14) calc(var(--u) * 6) 0;
+  /* AI copy varies in length: the drawing gives up height before the text reaches the footer. */
+  flex: 1 1 0;
+  min-height: calc(var(--u) * 16);
+}
+.story-title {
+  margin: auto 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "SOFT" 40, "opsz" 72;
+  font-size: calc(var(--u) * 10.5 * var(--story-fit, 1));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  text-wrap: balance;
+}
+.story-body {
+  margin: calc(var(--u) * 4) 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14;
+  font-size: calc(var(--u) * 4.3 * var(--story-fit, 1));
+  line-height: 1.42;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.story-source {
+  margin: calc(var(--u) * 4) 0 0;
+  font-family: var(--font-mono);
+  font-size: max(var(--min-text, 0px), calc(var(--u) * 3.2));
+  overflow-wrap: anywhere;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(14%) rotate(2deg);
+  }
+}
+@keyframes card-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-14%) rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+/* Phones and narrow windows: the card is the page. */
+@media (max-width: 1023px) {
+  .montage {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 10px 8px 6px;
+    align-items: start;
+  }
+  /* The rails stack under the card (they come after it in the page too): setup link, keys and the
+     card index stay reachable on a phone and at 400% zoom. */
+  .stage,
+  .rail-left,
+  .rail-right {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .rail {
+    gap: 20px;
+    padding: 28px 8px 8px;
+  }
+  .rail-left {
+    border-top: 1px solid rgb(26 23 20 / 0.15);
+    margin-top: 16px;
+  }
+  .wordmark {
+    font-size: 2.25rem;
+  }
+  .keys > div {
+    grid-template-columns: minmax(6rem, auto) 1fr;
+    column-gap: 12px;
+  }
+  .viewer {
+    --card-w: min(calc(100vw - 16px), max(calc((100dvh - 96px) * 9 / 16), var(--card-min)));
+    gap: 8px;
+  }
+  .stage {
+    gap: 10px;
+  }
+  /* The status line keeps no empty row and the buttons slim down, so 375x667 doesn't scroll. */
+  .status,
+  .below {
+    min-height: 0;
+  }
+  .ctl {
+    padding: 8px 16px;
+    font-size: 0.9375rem;
+  }
+  .ctl-save {
+    padding-inline: 20px;
+  }
+  /* Five buttons don't fit a phone: Share and Projects drop to a second row under the card's own
+     Back, Save and Next, and the card gives up that row's height so the page still doesn't scroll. */
+  .controls[data-more] {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+  }
+  .controls[data-more]::after {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+  .controls[data-more] .ctl-more {
+    order: 2;
+  }
+  .stage:has(.controls[data-more]) .viewer {
+    --card-w: min(calc(100vw - 16px), max(calc((100dvh - 146px) * 9 / 16), var(--card-min)));
+  }
+}
+
+/* Under 360px even four buttons don't fit: they wrap instead of being clipped. */
+@media (max-width: 359px) {
+  .controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+  }
+}

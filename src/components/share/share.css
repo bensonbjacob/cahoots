@@ -1,0 +1,165 @@
+/* The Share screen: a full-screen sheet over the montage, in the same paper set. */
+.share {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #e9e4da;
+  color: #1a1714;
+  font-family: var(--font-sans);
+}
+.share:focus {
+  outline: none;
+}
+.share-head,
+.share-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px max(24px, calc((100vw - 1440px) / 2));
+}
+.share-head {
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(26 23 20 / 0.15);
+}
+.share-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.share-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: 48px;
+  padding: 8px max(24px, calc((100vw - 1440px) / 2)) 16px;
+  overflow: auto;
+}
+.share-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.share-fields:disabled label {
+  cursor: default;
+}
+.share-col h3 {
+  margin: 16px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b544c; /* 6.0:1 on #e9e4da */
+}
+.share-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.share-list label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+.share-list input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #1a1714;
+}
+/* In the names list a tick means hidden, the opposite of the Cards list, so each row says so. */
+.share-hide {
+  min-width: 3.5em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b544c; /* 6.0:1 on #e9e4da */
+}
+.share-list input:checked + .share-hide {
+  color: #1a1714;
+  font-weight: 700;
+}
+.share-nick {
+  display: block;
+  width: calc(100% - 26px);
+  margin: 4px 0 0 26px;
+  padding: 6px 8px;
+  border: 1px solid #1a1714;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1714;
+  font: inherit;
+}
+.share-nick::placeholder {
+  color: #6b645c; /* 5.6:1 on white */
+}
+.share-problem {
+  margin: 4px 0 0 26px;
+  font-size: 0.875rem;
+  color: #a12a12; /* 6.0:1 on #e9e4da */
+}
+.share-preview {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  padding-top: 16px;
+}
+.share-preview .viewer {
+  --card-w: min(calc((100dvh - 300px) * 9 / 16), 420px);
+  cursor: default;
+}
+.share-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 16;
+  border: 1.5px dashed rgb(26 23 20 / 0.3);
+  border-radius: 12px;
+  color: #5b544c;
+}
+.share-foot {
+  flex-wrap: wrap;
+  border-top: 1px solid rgb(26 23 20 / 0.15);
+}
+.share-foot progress {
+  width: 200px;
+  accent-color: #1a1714;
+}
+.share-status,
+.share-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+}
+/* Stays rendered so a screen reader sees the text arrive; an empty one just takes no room. */
+.share-status:empty {
+  height: 0;
+  overflow: hidden;
+}
+/* The capture stage: real layout at a fixed width, out of sight. Two classes so the montage's
+   narrow-window .viewer width can't override it. */
+.viewer.export-stage {
+  --card-w: 360px;
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .share-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .share-preview .viewer {
+    --card-w: min(calc(100vw - 48px), 360px);
+  }
+}
