@@ -56,7 +56,7 @@ export function TermsStep({ onBack, onNext }: { onBack: () => void; onNext: () =
       </h1>
       <p className="setup-lede">
         Cahoots strips these from everything it reads, before anything is stored. Only short excerpts go to the
-        Anthropic API when it writes your cards, and only cards you choose to export leave this Mac. Start with
+        Anthropic API when it writes your cards, and only cards you choose to export leave this computer. Start with
         your own name, then add clients and your street.
       </p>
       <div className="setup-field">

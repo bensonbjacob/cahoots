@@ -12,7 +12,7 @@ npx @cahoots/cli sample    # look around with invented data
 npx @cahoots/cli           # make your own cards
 ```
 
-It opens in your browser. You need Node 20.9 or newer and git, on macOS or Linux. To keep the `cahoots` command:
+You need [Node](https://nodejs.org) 20.9 or newer and git, on macOS or Linux (not Windows yet). It takes about 400 MB of disk space. To keep the `cahoots` command:
 
 ```bash
 npm install -g @cahoots/cli
@@ -21,6 +21,20 @@ brew install bensonbjacob/cahoots/cahoots
 ```
 
 Cahoots is an independent project, not made or endorsed by Anthropic.
+
+## Your first run
+
+Cahoots opens in your browser and asks five things:
+
+1. **Dates:** this year, the last 30 days, or everything.
+2. **What to blank out:** your name, family, clients, employer, street. One per line. Do this before you share anything.
+3. **Anthropic API key (optional):** only for the five story cards. [How to get one](https://platform.claude.com/docs/en/get-api-key). It is billed to your own Anthropic account, separately from a Claude subscription. Skip it and you still get every number card.
+4. **Who writes the cards:** Opus writes the best stories, about 25 cents for all five. Sonnet costs about 10.
+5. **Build:** a minute or so, and your cards are ready.
+
+Then flip through with the arrow keys. **Save image** saves one card, **Share** saves the set as images, a GIF or a video and can hide a project's name, and **Projects** renames, merges or hides projects.
+
+Leave the terminal window open while you use it, and press Ctrl+C there to stop. Next time, `cahoots` (or the same `npx` command) goes straight to your cards. To write new stories, run `cahoots cards`; to count again, `cahoots stats`.
 
 ## Keep your history
 
@@ -38,6 +52,14 @@ Your raw sessions never do. Keys, tokens, emails, phone numbers, street addresse
 
 Your cards and settings are in `~/.cahoots`. The key is kept in the macOS Keychain, or in a private file elsewhere.
 
+## Update it
+
+```bash
+npm install -g @cahoots/cli@latest         # installed with npm
+brew update && brew upgrade cahoots        # installed with Homebrew
+npx @cahoots/cli@latest                    # run without installing
+```
+
 ## Remove it
 
 ```bash
@@ -45,6 +67,10 @@ npm uninstall -g @cahoots/cli                    # or: brew uninstall cahoots
 rm -r ~/.cahoots                                 # your cards and settings
 security delete-generic-password -s cahoots      # macOS, only if you saved a key
 ```
+
+## Problems and questions
+
+Open an issue: https://github.com/bensonbjacob/cahoots/issues. Say what you ran, what you saw, and what `cahoots --version` and `node --version` print. Please don't paste private session text.
 
 ## How it works
 
@@ -84,7 +110,7 @@ Projects are found from where your sessions ran (the git repo, else the nearest 
 
 **Private terms:** `pnpm cards` refuses to run without `data/private-terms.txt`. If there's nothing to add beyond the built-in rules, pass `--allow-no-private-terms`.
 
-**Project notes (optional):** if you keep notes as `<folder>/<Project>/Session Notes/*.md`, list the folders in `data/projects.json`: `{ "projects": {}, "notesRoots": ["~/Notes"] }`.
+**Project notes (optional):** if you keep notes as `<folder>/<Project>/Session Notes/*.md`, list the folders in `data/projects.json` (`~/.cahoots/data/projects.json` if you installed Cahoots): `{ "projects": {}, "notesRoots": ["~/Notes"] }`.
 
 ## Under the hood, if you're curious
 
