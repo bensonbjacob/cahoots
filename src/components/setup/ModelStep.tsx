@@ -49,7 +49,7 @@ export function ModelStep({
       <h1 id="setup-heading" tabIndex={-1} className="setup-h">
         Who writes the cards?
       </h1>
-      <p className="setup-lede">Claude writes five story cards. Sonnet costs about two cents a card. Opus costs about five and writes the best ones.</p>
+      <p className="setup-lede">Claude writes five story cards. Opus writes the best ones, about 25 cents for all five. Sonnet costs about 10.</p>
       <fieldset className="setup-fieldset">
         <legend className="setup-label">Card model</legend>
         <div className="setup-choices setup-choices-col">

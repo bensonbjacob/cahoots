@@ -61,8 +61,8 @@ describe('card models', () => {
     inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, [k]: 1_000_000,
   })
 
-  it('defaults to Sonnet 5.5', () => {
-    expect(DEFAULT_CARD_MODEL).toBe('claude-sonnet-5-5')
+  it('defaults to Opus 5.5', () => {
+    expect(DEFAULT_CARD_MODEL).toBe('claude-opus-5-5')
   })
 
   it('prices each model at its own list rates', () => {
@@ -74,7 +74,7 @@ describe('card models', () => {
   })
 
   it('prices at the default model when none is given', () => {
-    expect(estimateCostUsd(tokens('inputTokens'))).toBeCloseTo(2)
+    expect(estimateCostUsd(tokens('inputTokens'))).toBeCloseTo(4)
   })
 
   it('accepts short names and full ids, and rejects anything else', () => {
@@ -174,13 +174,10 @@ describe('buildCardRequest', () => {
     expect(req.params.system).toContain('never mention personal-safety details about anyone, even in the past tense')
   })
 
-  it('uses the default model with structured output and no fallback', () => {
+  it('uses the default model with structured output', () => {
     const req = build(spec, [m({})], NONCE)
     expect(req.params.model).toBe(DEFAULT_CARD_MODEL)
     expect(req.params.output_config?.format?.type).toBe('json_schema')
-    // Server-side fallback is documented for Opus only; Haiku 5.5 returns a 400 on it.
-    expect(req.params).not.toHaveProperty('fallbacks')
-    expect(req.params).not.toHaveProperty('betas')
   })
 
   it('keeps the server-side fallback for Opus', () => {

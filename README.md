@@ -29,7 +29,7 @@ Cahoots opens in your browser and asks five things:
 1. **Dates:** this year, the last 30 days, or everything.
 2. **What to blank out:** your name, family, clients, employer, street. One per line. Do this before you share anything.
 3. **Anthropic API key (optional):** only for the five story cards. [How to get one](https://platform.claude.com/docs/en/get-api-key). It is billed to your own Anthropic account, separately from a Claude subscription. Skip it and you still get every number card.
-4. **Who writes the cards:** Opus writes the best stories, about 25 cents for all five. Sonnet costs about 10.
+4. **Who writes the cards:** Opus is already selected and writes the best stories, about 25 cents for all five. Sonnet costs about 10.
 5. **Build:** a minute or so, and your cards are ready.
 
 Then flip through with the arrow keys. **Save image** saves one card, **Share** saves the set as images, a GIF or a video and can hide a project's name, and **Projects** renames, merges or hides projects.
@@ -48,7 +48,7 @@ If the file already has settings, add the `cleanupPeriodDays` line to them. Comm
 
 ## What leaves your computer
 
-Your raw sessions never do. Keys, tokens, emails, phone numbers, street addresses and any names you list are blanked out as the files are read. If you add an Anthropic key, Claude gets up to 20 short, blanked-out excerpts for each of the five story cards, about two cents a card with Sonnet or five with Opus, which writes the best ones. Without a key, nothing from your history is sent anywhere. The Share screen can swap a project's name for a codename, and refuses to save a card that still shows a name you hid.
+Your raw sessions never do. Keys, tokens, emails, phone numbers, street addresses and any names you list are blanked out as the files are read. If you add an Anthropic key, Claude gets up to 20 short, blanked-out excerpts for each of the five story cards, about five cents a card with Opus or two with Sonnet. Without a key, nothing from your history is sent anywhere. The Share screen can swap a project's name for a codename, and refuses to save a card that still shows a name you hid.
 
 Your cards and settings are in `~/.cahoots`. The key is kept in the macOS Keychain, or in a private file elsewhere.
 
@@ -106,7 +106,7 @@ pnpm dev                   # open http://127.0.0.1:3000/montage
 
 Projects are found from where your sessions ran (the git repo, else the nearest folder with a project file like `package.json` or `CLAUDE.md`). Rename, merge and hide them from the montage's Projects panel.
 
-**Anthropic key:** create one in the [Claude Console](https://platform.claude.com/docs/en/get-api-key) and add it on the setup screen, export `CAHOOTS_ANTHROPIC_API_KEY=sk-ant-...`, or put that line in `~/.claude-secrets`. A plain `ANTHROPIC_API_KEY` in your environment isn't used, because inside Claude Code that can be Claude Code's own key. `--model haiku|sonnet|opus` picks the model (Sonnet by default).
+**Anthropic key:** create one in the [Claude Console](https://platform.claude.com/docs/en/get-api-key) and add it on the setup screen, export `CAHOOTS_ANTHROPIC_API_KEY=sk-ant-...`, or put that line in `~/.claude-secrets`. A plain `ANTHROPIC_API_KEY` in your environment isn't used, because inside Claude Code that can be Claude Code's own key. `--model haiku|sonnet|opus` picks the model (Opus by default).
 
 **Private terms:** `pnpm cards` refuses to run without `data/private-terms.txt`. If there's nothing to add beyond the built-in rules, pass `--allow-no-private-terms`.
 

@@ -51,7 +51,8 @@ export function Welcome({
       <div className="setup-found" aria-live="polite">
         {history.sessions === 0 ? (
           <p>
-            No Claude Code sessions found on this computer. Your git commits can still make cards.
+            No Claude Code sessions found on this computer. Cahoots finds your projects through them, so there is nothing
+            to make cards from yet. You can still <a href="/montage?sample=1">look at the sample cards</a>.
           </p>
         ) : (
           <p>

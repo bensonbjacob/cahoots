@@ -84,7 +84,7 @@ describe('parseAskArgs / retrievalOptions', () => {
   })
 
   it('--model picks the card model, defaulting to Sonnet 5.5', () => {
-    expect(parseAskArgs(['--card', 'hardest_bug']).model).toBe('claude-sonnet-5-5')
+    expect(parseAskArgs(['--card', 'hardest_bug']).model).toBe('claude-opus-5-5')
     expect(parseAskArgs(['--card', 'hardest_bug', '--model', 'haiku']).model).toBe('claude-haiku-5-5')
     expect(() => parseAskArgs(['--model', 'gpt-5'])).toThrow(/haiku, sonnet or opus/)
   })
@@ -261,7 +261,7 @@ describe('runAsk', () => {
     })
     expect(await runAsk(s.args, s.deps)).toBe(0)
     // Sonnet 5.5: 12,000 x $2/M + 900 x $10/M = $0.024 + $0.009 = $0.033
-    expect(s.all()).toContain('tokens: 12,000 in, 900 out, about $0.03')
+    expect(s.all()).toContain('tokens: 12,000 in, 900 out, about $0.07')
   })
 
   it('sends the chosen model and prices the card at its rates', async () => {

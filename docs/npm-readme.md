@@ -27,7 +27,7 @@ Cahoots opens in your browser and asks five things:
 1. **Dates:** this year, the last 30 days, or everything.
 2. **What to blank out:** your name, family, clients, employer, street. One per line. Do this before you share anything.
 3. **Anthropic API key (optional):** only for the five story cards. [How to get one](https://platform.claude.com/docs/en/get-api-key). It is billed to your own Anthropic account, separately from a Claude subscription. Skip it and you still get every number card.
-4. **Who writes the cards:** Opus writes the best stories, about 25 cents for all five. Sonnet costs about 10.
+4. **Who writes the cards:** Opus is already selected and writes the best stories, about 25 cents for all five. Sonnet costs about 10.
 5. **Build:** a minute or so, and your cards are ready.
 
 Then flip through with the arrow keys. **Save image** saves one card, **Share** saves the set as images, a GIF or a video and can hide a project's name, and **Projects** renames, merges or hides projects.
@@ -46,7 +46,7 @@ If the file already has settings, add the `cleanupPeriodDays` line to them.
 
 ## What leaves your computer
 
-Your raw sessions never do. Keys, emails, phone numbers, street addresses and any names you list are blanked out as the files are read. If you add your own Anthropic key, Claude gets short, blanked-out excerpts to write five story cards, about two cents each with Sonnet or five with Opus. Without a key you still get every number card, and nothing from your history is sent anywhere.
+Your raw sessions never do. Keys, emails, phone numbers, street addresses and any names you list are blanked out as the files are read. If you add your own Anthropic key, Claude gets short, blanked-out excerpts to write five story cards, about five cents each with Opus or two with Sonnet. Without a key you still get every number card, and nothing from your history is sent anywhere.
 
 Your cards and settings are in `~/.cahoots`. `cahoots --help` lists every command.
 

@@ -84,6 +84,7 @@ describe("Setup flow", () => {
     base(status({ history: { sessions: 0, sessionsSince: null, sessionsUntil: null, retentionDays: 365 } }));
     render(<SetupFlow />);
     expect(await screen.findByText(/No Claude Code sessions found/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "look at the sample cards" }).getAttribute("href")).toBe("/montage?sample=1");
     expect(screen.queryByText(/cleanupPeriodDays/)).toBeNull();
   });
 

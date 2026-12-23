@@ -25,7 +25,7 @@ export const CARD_MODELS = {
 export type CardModel = keyof typeof CARD_MODELS
 
 /** Sonnet 5.5 matched Opus card quality at half the price in the 2026-10-22 comparison. */
-export const DEFAULT_CARD_MODEL: CardModel = 'claude-sonnet-5-5'
+export const DEFAULT_CARD_MODEL: CardModel = 'claude-opus-5-5'
 
 /** A model from a short name ("haiku") or full id; undefined gives the default. Throws on anything else. */
 export function resolveCardModel(name: string | undefined): CardModel {

@@ -27,7 +27,7 @@ execFileSync('node_modules/.bin/next', ['build'], { stdio: 'inherit', env: { ...
 const NOT_SHIPPED = new Set(['cache', 'diagnostics', 'trace', 'trace-build', 'turbopack', 'types', 'dev'])
 fs.mkdirSync(out)
 for (const entry of fs.readdirSync('.next')) if (!NOT_SHIPPED.has(entry)) fs.cpSync(path.join('.next', entry), at('.next', entry), { recursive: true })
-fs.cpSync('public', at('public'), { recursive: true })
+if (fs.existsSync('public')) fs.cpSync('public', at('public'), { recursive: true })
 
 const shared: BuildOptions = { bundle: true, packages: 'external', platform: 'node', target: 'node20.9', format: 'esm', outExtension: { '.js': '.mjs' }, logLevel: 'warning' }
 await build({ ...shared, entryPoints: ['next.config.ts'], outdir: out })
@@ -38,16 +38,34 @@ fs.chmodSync(at('bin', 'cahoots.mjs'), 0o755)
 for (const f of ['LICENSE.md']) fs.copyFileSync(f, at(f))
 fs.copyFileSync('docs/npm-readme.md', at('README.md'))
 
-const notices = IN_BROWSER_FILES.map((name) => {
-  const p = installed(name)
-  const dir = path.join('node_modules', name)
-  const file = fs.readdirSync(dir).find((f) => /^licen[sc]e/i.test(f))
-  if (!file) throw new Error(`No license file in ${name}`)
-  return `## ${name} ${p.version} (${p.license})\n\nSource: https://www.npmjs.com/package/${name}/v/${p.version}\n\n${fs.readFileSync(path.join(dir, file), 'utf8').trim()}`
+// Every library whose code is inside the build: the ones known to be in the browser files (they have no
+// source maps) plus every package the server files' source maps name, wherever pnpm keeps it.
+const bundled = new Map<string, string>(IN_BROWSER_FILES.map((name) => [name, fs.realpathSync(path.join('node_modules', name))]))
+type SourceMap = { sources?: (string | null)[]; sections?: { map: SourceMap }[] }
+const sourcesOf = (m: SourceMap): string[] => [...(m.sources ?? []).filter((x): x is string => !!x), ...(m.sections ?? []).flatMap((x) => sourcesOf(x.map))]
+for (const f of fs.readdirSync(at('.next'), { recursive: true, encoding: 'utf8' })) {
+  if (!f.endsWith('.map')) continue
+  for (const src of sourcesOf(JSON.parse(fs.readFileSync(at('.next', f), 'utf8')) as SourceMap)) {
+    const m = /node_modules\/(\.pnpm\/[^/]+\/node_modules\/((?:@[^/]+\/)?[^/]+))/.exec(decodeURIComponent(src))
+    // A name with no package behind it is a library's own internal folder (supabase-js has one called "shared").
+    const dir = m && path.join('node_modules', m[1])
+    if (m && dir && !bundled.has(m[2]) && fs.existsSync(path.join(dir, 'package.json'))) bundled.set(m[2], dir)
+  }
+}
+const notices = [...bundled].sort(([a], [b]) => a.localeCompare(b)).map(([name, dir]) => {
+  const p = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')) as { version: string; license: string }
+  const files = fs.readdirSync(dir).filter((f) => /^(licen[sc]e|notice|copying)/i.test(f)).map((f) => path.join(dir, f))
+  // Packages that leave their license file out of npm: a copy from their repository.
+  const copy = `packaging/licenses/${name.replaceAll('/', '-')}-LICENSE.txt`
+  if (fs.existsSync(copy)) files.push(copy)
+  if (!files.some((f) => !/^notice/i.test(path.basename(f)))) throw new Error(`No license file in ${name} (${p.license})`)
+  const text = files.map((f) => fs.readFileSync(f, 'utf8').trim()).join('\n\n')
+  return `## ${name} ${p.version} (${p.license})\n\nSource: https://www.npmjs.com/package/${name}/v/${p.version}\n\n${text}`
 })
+const fontNotices = FONTS.map((name) => `## ${name} (font, OFL-1.1)\n\n${fs.readFileSync(`packaging/licenses/${name.replaceAll(' ', '-')}-OFL.txt`, 'utf8').trim()}`)
 fs.writeFileSync(
   at('THIRD_PARTY_NOTICES.md'),
-  `# Third-party notices\n\nThe built app contains code from these projects, unchanged, each under its own license.\n\n${notices.join('\n\n')}\n\n## Fonts\n\n${FONTS.join(', ')}, from Google Fonts, under the SIL Open Font License 1.1: https://openfontlicense.org\n`,
+  `# Third-party notices\n\nThe built app contains code and fonts from these projects, each under its own license.\n\n${[...notices, ...fontNotices].join('\n\n')}\n`,
 )
 
 const pkg = {

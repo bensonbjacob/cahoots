@@ -162,7 +162,7 @@ async function execute(l: Live, d: PipelineDeps): Promise<void> {
     cards.done = 0
     cards.total = CARD_KINDS.length
     cards.detail = 'Reading your history, then writing five cards'
-    const model = settings.model.match(/haiku|sonnet|opus/)?.[0] ?? 'sonnet'
+    const model = settings.model.match(/haiku|sonnet|opus/)?.[0] ?? 'opus'
     // One child for all five cards (scripts/cards.mts), so your history is read once; it
     // prints {"cardDone":kind,"ok":bool} per card. Cards it never reached count as not written.
     const c = await runChild(
